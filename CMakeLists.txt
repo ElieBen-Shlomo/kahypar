@@ -207,6 +207,11 @@ if(KAHYPAR_USE_MINIMAL_BOOST)
   set(Boost_LIBRARIES mini_boost)
   set(Boost_INCLUDE_DIRS ${CMAKE_CURRENT_BINARY_DIR}/external_tools/boost/boost/)
   include_directories(SYSTEM ${Boost_INCLUDE_DIRS})
+  if(WIN32)
+    # prevent Boost's MSVC auto-linking (#pragma comment(lib, ...)) from
+    # requesting the conventionally-named boost lib instead of mini_boost
+    add_definitions(-DBOOST_ALL_NO_LIB)
+  endif()
 else()
   find_package(Boost 1.69 REQUIRED COMPONENTS program_options)
   if(Boost_FOUND)
