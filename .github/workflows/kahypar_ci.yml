@@ -79,3 +79,28 @@ jobs:
         run: |
           cd build
           ../scripts/run_regression_tests.sh
+
+  kahypar_windows_build:
+    runs-on: windows-latest
+    env:
+      BUILD_TYPE : "Release"
+
+    steps:
+      - name: Checkout HEAD
+        uses: actions/checkout@v2
+        with:
+         fetch-depth: 1
+
+      - name: Setup KaHyPar
+        run: |
+          git submodule init
+          git submodule update
+          mkdir build
+          cd build
+          cmake .. -DCMAKE_BUILD_TYPE="$env:BUILD_TYPE" -DKAHYPAR_USE_MINIMAL_BOOST=ON
+
+      - name: Build KaHyPar
+        run: cmake --build build --config $env:BUILD_TYPE
+
+      - name: Run Tests
+        run: ctest --test-dir build -C $env:BUILD_TYPE --output-on-failure
