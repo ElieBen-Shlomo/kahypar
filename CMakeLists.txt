@@ -44,6 +44,14 @@ if (STATICCOMPILE)
     set(Boost_USE_STATIC_LIBS ON)
 endif()
 
+if(WIN32)
+  # Windows has no rpath/install_name mechanism: a DLL is only found at
+  # runtime if it sits next to the loading executable (or is on PATH).
+  # Put every executable and shared library's runtime artifact in the
+  # same per-config directory so e.g. test executables can find kahypar.dll.
+  set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
+endif()
+
 option(KAHYPAR_PYTHON_INTERFACE
   "Enable building the python interface" OFF)
 
