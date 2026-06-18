@@ -3,6 +3,14 @@ include(GNUInstallDirs)
 add_library(kahypar libkahypar.cc)
 target_link_libraries(kahypar ${Boost_LIBRARIES})
 
+if(WIN32)
+	if(BUILD_SHARED_LIBS)
+		target_compile_definitions(kahypar PRIVATE KAHYPAR_BUILD_SHARED)
+	else()
+		target_compile_definitions(kahypar PRIVATE KAHYPAR_BUILD_STATIC)
+	endif()
+endif()
+
 set_target_properties(kahypar PROPERTIES
     PUBLIC_HEADER ../include/libkahypar.h)
 
